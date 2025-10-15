@@ -1,0 +1,240 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2025-04-01",
+    "description": "Handelsbanken Privatpersoner - Normaliserad bankprisstruktur (Egen Firma)"
+  },
+  "bank_info": {
+    "name": "Handelsbanken",
+    "valid_from": "2025-04-01",
+    "customer_type": "privatpersoner",
+    "segment": "enskilda_naringsidkare",
+    "currency_default": "SEK",
+    "vat_default": "exklusive"
+  },
+  "packages": {
+    "egen_firma": {
+      "name": "Egen firma",
+      "description": "Anpassat erbjudande för enskilda näringsidkare som ger överblick över både privat och företagsekonomi",
+      "fee_structure": {
+        "type": "annual",
+        "amount": 900,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 75,
+      "annual_equivalent": 900,
+      "includes_users": 1,
+      "transaction_fees": "separate",
+      "included_services": [
+        "Personlig bankkontakt samt service på telefon",
+        "Internet Egen firma",
+        "Affärskonto",
+        "Bankgiro (ett bankgironummer)",
+        "Ett företagskort",
+        "Mobilapp Privat",
+        "Nyhetsbrevet Företaget & Ekonomin"
+      ],
+      "transaction_inclusions": {
+        "description": "Transaktionsavgifter tillkommer enligt gällande prislista och faktureras separat"
+      }
+    }
+  },
+  "accounts": {
+    "affärskonto": {
+      "name": "Affärskonto",
+      "note": "Ingår i Egen firma-paketet"
+    },
+    "bankgiro": {
+      "name": "Bankgironummer",
+      "note": "Ett bankgironummer ingår i Egen firma-paketet. Ytterligare bankgironummer kostar 250 kr/st"
+    }
+  },
+  "payments": {
+    "domestic": {
+      "incoming": {
+        "electronic_notification": {
+          "sek_payment_internet": {
+            "name": "Inbetalning SEK, avisering via Internet",
+            "fee_structure": {
+              "type": "per_transaction",
+              "amount": 1.85,
+              "currency": "SEK"
+            }
+          },
+          "supplementary_paper_notification": {
+            "name": "Kompletterande avisering på papper, per försändelse",
+            "fee_structure": {
+              "type": "per_transaction",
+              "amount": 35.00,
+              "currency": "SEK"
+            }
+          }
+        },
+        "paper_notification": {
+          "sek_payment": {
+            "name": "Inbetalning SEK",
+            "fee_structure": {
+              "type": "per_transaction",
+              "amount": 1.85,
+              "currency": "SEK"
+            }
+          },
+          "paper_notification_per_shipment": {
+            "name": "Avisering på papper, per försändelse",
+            "fee_structure": {
+              "type": "per_transaction",
+              "amount": 35.00,
+              "currency": "SEK"
+            }
+          }
+        }
+      },
+      "outgoing": {
+        "electronic_payments": {
+          "internet_payment_sek": {
+            "name": "Betalning via Internet SEK",
+            "fee_structure": {
+              "type": "per_transaction",
+              "amount": 0.00,
+              "currency": "SEK"
+            }
+          }
+        },
+        "form_payments": {
+          "bank_office_bankgiro_plusgiro": {
+            "name": "Betalning via bankkontor med bankgiro- och plusgiroavi",
+            "fee_structure": {
+              "type": "per_transaction",
+              "amount": 85.00,
+              "currency": "SEK"
+            }
+          },
+          "salary_payment_bank_office": {
+            "name": "Lönebetalning via bankkontor",
+            "fee_structure": {
+              "type": "per_transaction",
+              "amount": 10.00,
+              "currency": "SEK"
+            }
+          }
+        }
+      }
+    }
+  },
+  "business_cards": {
+    "company_card": {
+      "name": "Företagskort",
+      "note": "Ett företagskort ingår i Egen firma-paketet"
+    }
+  },
+  "additional_services": {
+    "swish_services": {
+      "swish_business": {
+        "name": "Swish företag",
+        "setup_fee": {
+          "name": "Uppläggningsavgift",
+          "fee_structure": {
+            "type": "one_time",
+            "amount": 495,
+            "currency": "SEK"
+          }
+        },
+        "monthly_fee": {
+          "name": "Månadsavgift",
+          "fee_structure": {
+            "type": "monthly",
+            "amount": 49,
+            "currency": "SEK"
+          },
+          "monthly_equivalent": 49
+        },
+        "received_transaction": {
+          "name": "Per mottagen transaktion",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 1.75,
+            "currency": "SEK"
+          }
+        },
+        "refunded_transaction": {
+          "name": "Per återbetald transaktion",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 1.75,
+            "currency": "SEK"
+          }
+        }
+      }
+    }
+  },
+  "setup_fees": {
+    "general_setup": {
+      "name": "Uppläggningsavgift",
+      "fee_structure": {
+        "type": "one_time",
+        "amount": 2500.00,
+        "currency": "SEK"
+      }
+    }
+  },
+  "other_services": {
+    "avi_copy_bankgiro": {
+      "name": "Avikopia Bankgirot",
+      "fee_structure": {
+        "type": "per_transaction",
+        "amount": 150.00,
+        "currency": "SEK"
+      }
+    },
+    "avi_copy_hourly_rate": {
+      "name": "Avikopia timpris",
+      "fee_structure": {
+        "type": "per_hour",
+        "amount": 1045.00,
+        "currency": "SEK"
+      }
+    },
+    "complaint": {
+      "name": "Reklamation",
+      "fee_structure": {
+        "type": "per_transaction",
+        "amount": 150.00,
+        "currency": "SEK"
+      }
+    },
+    "investigation_hourly_rate": {
+      "name": "Utredning timpris",
+      "fee_structure": {
+        "type": "per_hour",
+        "amount": 1045.00,
+        "currency": "SEK"
+      }
+    },
+    "incorrect_payment_order": {
+      "name": "Felaktigt betalningsuppdrag från avsändaren",
+      "fee_structure": {
+        "type": "per_transaction",
+        "amount": 500.00,
+        "currency": "SEK"
+      }
+    },
+    "engagement_report": {
+      "name": "Engagemangsrapport",
+      "fee_structure": {
+        "type": "per_transaction",
+        "amount": 300.00,
+        "currency": "SEK"
+      }
+    }
+  },
+  "notes": {
+    "general": "Denna prislista gäller från och med 1 april 2025. Serviceavgift, lagstadgade avgifter, porto och moms kan tillkomma.",
+    "vat_default": "Avgifterna är exklusive moms där moms är tillämpligt",
+    "transaction_inclusions": "Transaktionsavgifter tillkommer separat enligt gällande prislista",
+    "additional_references": [
+      "För övriga priser avseende betalkonton och betaltjänster se Prislista Privat",
+      "För övriga företagstjänster, se Prislista Företag"
+    ]
+  }
+}
+

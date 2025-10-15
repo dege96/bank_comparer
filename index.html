@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jämför banktjänster och priser mellan Handelsbanken och SEB för både företag och privatpersoner">
+    <meta name="theme-color" content="#007ACC">
+    <title>Bankjämförelse - Handelsbanken vs SEB</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="sticky-header" role="banner">
+        <div class="sticky-header-content">
+            <div class="header-title">
+                <h1>Bankjämförelse</h1>
+            </div>
+
+
+            
+            <!-- Navigering -->
+            <nav aria-label="Huvudnavigering">
+                <a href="calculator.html" aria-label="Gå till kostnadskalkylator">
+                    Kostnadskalkylator
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Sökfunktion -->
+        <div class="search-container">
+            <label for="searchInput" class="sr-only">Sök efter tjänster och priser</label>
+            <input 
+                type="search" 
+                id="searchInput" 
+                placeholder="Sök efter tjänster, priser..." 
+                aria-label="Sök efter tjänster och priser"
+            />
+        </div>
+
+        <!-- Flikar -->
+        <div class="tab-container" role="tablist" aria-label="Välj kundtyp">
+            <button 
+                class="tab active" 
+                data-tab="aktiebolag" 
+                role="tab" 
+                aria-selected="true" 
+                aria-controls="comparison-content"
+                id="tab-aktiebolag">
+                Aktiebolag
+            </button>
+            <button 
+                class="tab" 
+                data-tab="privatpersoner" 
+                role="tab" 
+                aria-selected="false" 
+                aria-controls="comparison-content"
+                id="tab-privatpersoner">
+                Privatpersoner
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Dynamiskt innehåll -->
+        <main id="comparison-content" role="main" aria-live="polite" aria-busy="false">
+            <div class="loading">
+                <div class="loading-spinner" role="status" aria-label="Laddar bankdata">
+                    <span class="sr-only">Laddar bankdata...</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

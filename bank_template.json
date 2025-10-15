@@ -1,0 +1,649 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "YYYY-MM-DD",
+    "description": "[BANKNAMN] - Normaliserad bankprisstruktur"
+  },
+  "bank_info": {
+    "name": "[BANKNAMN]",
+    "valid_from": "YYYY-MM-DD",
+    "customer_type": "[företag|privatpersoner]",
+    "currency_default": "SEK",
+    "vat_default": "[exklusive|inklusive]"
+  },
+  "packages": {
+    "company_package": {
+      "name": "Företagspaketet",
+      "fee_structure": {
+        "type": "[annual|monthly]",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0,
+      "annual_equivalent": 0,
+      "includes_users": 0,
+      "transaction_fees": "[separate|included]",
+      "included_services": [
+        "Internetbanken för företag",
+        "Företagskonto",
+        "Bankgiro"
+      ],
+      "transaction_inclusions": {
+        "domestic_transfers": 0,
+        "description": "Beskrivning av inkluderade transaktioner"
+      }
+    }
+  },
+  "accounts": {
+    "basic_sek_account": {
+      "name": "Företagskonto",
+      "fee_structure": {
+        "type": "[annual|monthly]",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0,
+      "annual_equivalent": 0
+    },
+    "bankgiro": {
+      "name": "Bankgironummer",
+      "fee_structure": {
+        "type": "annual",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0,
+      "note": "Eventuella inkluderingar"
+    },
+    "foreign_currency_account": {
+      "name": "Valutakonto",
+      "fee_structure": {
+        "type": "[annual|monthly]",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0,
+      "annual_equivalent": 0
+    },
+    "savings_account": {
+      "name": "Enkla sparkontot företag",
+      "fee_structure": {
+        "type": "monthly",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0
+    },
+    "client_funds_account": {
+      "name": "Klientmedelskonto",
+      "fee_structure": {
+        "type": "[annual|monthly]",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0
+    },
+    "group_account": {
+      "name": "Koncernkonto",
+      "fee_structure": {
+        "type": "monthly",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0
+    }
+  },
+  "account_statements": {
+    "paper_statements": {
+      "sek_quarterly_semi_annual": {
+        "name": "Företagskonto, kvartal- eller halvårsvis",
+        "fee_structure": {
+          "type": "per_statement",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      },
+      "sek_12_per_year": {
+        "name": "Företagskonto, 12 gånger per år",
+        "fee_structure": {
+          "type": "per_statement",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      },
+      "foreign_currency_12_per_year": {
+        "name": "Valutakonto, 12 gånger per år",
+        "fee_structure": {
+          "type": "per_statement",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      }
+    },
+    "electronic_statements": {
+      "internet": {
+        "name": "Kontoutdrag via internet",
+        "fee_structure": {
+          "type": "per_statement",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      },
+      "file": {
+        "name": "Kontoutdrag via fil",
+        "fee_structure": {
+          "type": "annual",
+          "amount": 0,
+          "currency": "SEK"
+        },
+        "monthly_equivalent": 0
+      }
+    },
+    "reorder_statements": {
+      "manual_up_to_10_years": {
+        "name": "Manuellt kontoutdrag, upp till 10 år tillbaka",
+        "fee_structure": {
+          "type": "per_statement",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      }
+    }
+  },
+  "payments": {
+    "domestic": {
+      "incoming": {
+        "bankgiro_deposits": {
+          "name": "Inbetalningar via Bankgiro",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "autogiro_payment": {
+          "name": "Autogirobetalning",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "immediate_account_transfer_sek": {
+          "name": "Omedelbar kontoöverföring, ankommande betalning i SEK",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      },
+      "outgoing": {
+        "bankgiro_payment": {
+          "name": "Betalning till Bankgiro",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "plusgiro_payment": {
+          "name": "Betalning till Plusgiro",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "transfer_between_own_accounts": {
+          "name": "Överföring mellan egna konton",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "transfer_to_other_recipient": {
+          "name": "Kontoöverföring till annan mottagare",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "salary_payment": {
+          "name": "Löneutbetalning",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "cash_withdrawal": {
+          "name": "Kontantuttag",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "autogiro": {
+          "name": "Autogiro",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "file_per_sent": {
+          "name": "Per skickad fil",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      },
+      "manual_payments": {
+        "bank_plusgiro_payment": {
+          "name": "Bank- och plusgirobetalning",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "transfer_between_bank_accounts": {
+          "name": "Överföring mellan konton i bank",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "transfer_to_other_bank": {
+          "name": "Överföring till konto i annan bank",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "express_payment": {
+          "name": "Expressbetalning",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "telephone_transfer": {
+          "name": "Telefonöverföring",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      },
+      "autogiro_services": {
+        "consent_internet": {
+          "name": "Medgivande via internetbank",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          },
+          "vat": "exklusive"
+        },
+        "consent_website": {
+          "name": "Medgivande via hemsida",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          },
+          "vat": "exklusive"
+        }
+      }
+    },
+    "international": {
+      "outgoing": {
+        "sepa_payment": {
+          "name": "SEPA-betalning (SEPA Credit Transfer)",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "foreign_payment": {
+          "name": "Utlandsbetalning",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "express_payment": {
+          "name": "Expressbetalning",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "third_country_currency": {
+          "name": "Tillägg för betalningar i tredjelandsvaluta",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "recipient_bank_costs": {
+          "name": "Tillägg för betalningsmottagarens bankkostnader",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      },
+      "incoming": {
+        "sepa_payment": {
+          "name": "SEPA-betalning (SEPA Credit Transfer)",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "foreign_payment": {
+          "name": "Utlandsbetalning",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      }
+    }
+  },
+  "business_cards": {
+    "commercial_debit": {
+      "name": "Commercial Debit",
+      "fee_structure": {
+        "type": "[annual|monthly]",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0,
+      "annual_equivalent": 0,
+      "foreign_exchange_markup": 0,
+      "cash_withdrawal_sweden": 0,
+      "cash_withdrawal_abroad": {
+        "name": "Kontantuttag utomlands",
+        "fee_structure": {
+          "type": "per_transaction",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      },
+      "receipt_copy": {
+        "name": "Kopia av köpnota",
+        "fee_structure": {
+          "type": "per_transaction",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      },
+      "replacement_card": {
+        "name": "Ersättningskort",
+        "fee_structure": {
+          "type": "per_transaction",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      }
+    },
+    "corporate_limit": {
+      "name": "Corporate Limit",
+      "company_payment_responsibility": {
+        "10_days": {
+          "name": "10 dagars betaltid",
+          "fee_structure": {
+            "type": "annual",
+            "amount": 0,
+            "currency": "SEK"
+          },
+          "monthly_equivalent": 0
+        },
+        "20_days": {
+          "name": "20 dagars betaltid",
+          "fee_structure": {
+            "type": "annual",
+            "amount": 0,
+            "currency": "SEK"
+          },
+          "monthly_equivalent": 0
+        }
+      },
+      "atm_withdrawal": "Beskrivning eller belopp",
+      "foreign_exchange_markup": 0,
+      "invoice_copy": {
+        "name": "Kopia av faktura",
+        "fee_structure": {
+          "type": "per_transaction",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      },
+      "replacement_card": {
+        "name": "Ersättningskort",
+        "fee_structure": {
+          "type": "per_transaction",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      }
+    }
+  },
+  "additional_services": {
+    "swish_services": {
+      "swish_business": {
+        "name": "Swish företag",
+        "fee_structure": {
+          "type": "[setup|monthly]",
+          "amount": 0,
+          "currency": "SEK"
+        },
+        "monthly_fee": {
+          "name": "Månadsavgift",
+          "fee_structure": {
+            "type": "monthly",
+            "amount": 0,
+            "currency": "SEK"
+          },
+          "monthly_equivalent": 0
+        },
+        "received_transaction": {
+          "name": "Per mottagen transaktion",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      },
+      "swish_commerce": {
+        "name": "Swish handel",
+        "fee_structure": {
+          "type": "[setup|monthly]",
+          "amount": 0,
+          "currency": "SEK"
+        },
+        "monthly_fee": {
+          "name": "Månadsavgift",
+          "fee_structure": {
+            "type": "monthly",
+            "amount": 0,
+            "currency": "SEK"
+          },
+          "monthly_equivalent": 0
+        },
+        "received_transaction": {
+          "name": "Per mottagen transaktion",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      },
+      "swish_payout": {
+        "name": "Swish utbetalning",
+        "fee_structure": {
+          "type": "[setup|monthly]",
+          "amount": 0,
+          "currency": "SEK"
+        },
+        "monthly_fee": {
+          "name": "Månadsavgift",
+          "fee_structure": {
+            "type": "monthly",
+            "amount": 0,
+            "currency": "SEK"
+          },
+          "monthly_equivalent": 0
+        },
+        "sent_transaction": {
+          "name": "Per skickad transaktion",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      }
+    },
+    "internetbanken_företag": {
+      "name": "Internetbanken för företag",
+      "fee_structure": {
+        "type": "monthly",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_equivalent": 0,
+      "includes_payment_service": true
+    },
+    "communication_methods": {
+      "file_communication": {
+        "name": "Filkommunikation via internetbanken för företag",
+        "fee_structure": {
+          "type": "monthly",
+          "amount": 0,
+          "currency": "SEK"
+        },
+        "monthly_equivalent": 0
+      },
+      "per_sent_file": {
+        "name": "Per skickad fil",
+        "fee_structure": {
+          "type": "per_transaction",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      }
+    },
+    "bankid_services": {
+      "name": "BankID-tjänster",
+      "fee_structure": {
+        "type": "[setup|monthly]",
+        "amount": 0,
+        "currency": "SEK"
+      },
+      "monthly_fee": {
+        "name": "Månadsavgift",
+        "fee_structure": {
+          "type": "monthly",
+          "amount": 0,
+          "currency": "SEK"
+        },
+        "monthly_equivalent": 0
+      },
+      "transaction_fee": {
+        "name": "Transaktionsavgift",
+        "fee_structure": {
+          "type": "per_transaction",
+          "amount": 0,
+          "currency": "SEK"
+        }
+      }
+    },
+    "e_invoice": {
+      "name": "E-faktura",
+      "vat_status": "momspliktig",
+      "send_to_business": {
+        "e_invoice_domestic": {
+          "name": "Per e-faktura inom Sverige",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        },
+        "e_invoice_international": {
+          "name": "Per internationell e-faktura",
+          "fee_structure": {
+            "type": "per_transaction",
+            "amount": 0,
+            "currency": "SEK"
+          }
+        }
+      }
+    }
+  },
+  "setup_fees": {
+    "company": {
+      "name": "Företag (aktiebolag, handelsbolag, kommanditbolag, enskilda näringsidkare)",
+      "fee_structure": {
+        "type": "one_time",
+        "amount": 0,
+        "currency": "SEK"
+      }
+    },
+    "association": {
+      "name": "Föreningar",
+      "fee_structure": {
+        "type": "one_time",
+        "amount": 0,
+        "currency": "SEK"
+      }
+    }
+  },
+  "other_services": {
+    "complaint_inquiry": {
+      "name": "Förfrågan eller reklamation",
+      "fee_structure": {
+        "type": "per_transaction",
+        "amount": 0,
+        "currency": "SEK"
+      }
+    },
+    "extra_work_per_hour": {
+      "name": "Övrigt arbete per påbörjad timme",
+      "fee_structure": {
+        "type": "per_hour",
+        "amount": 0,
+        "currency": "SEK"
+      }
+    }
+  },
+  "notes": {
+    "general": "Generell information om priser",
+    "vat_default": "Information om moms",
+    "transaction_inclusions": "Information om inkluderade transaktioner"
+  }
+}
+

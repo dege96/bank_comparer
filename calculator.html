@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Beräkna dina månadskostnader för banktjänster och jämför mellan Handelsbanken och SEB">
+    <meta name="theme-color" content="#007ACC">
+    <title>Kostnadskalkylator - Bankjämförelse</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="sticky-header" role="banner">
+        <div class="sticky-header-content">
+            <div class="header-title">
+                <h1>Kostnadskalkylator</h1>
+            </div>
+            
+            <!-- Navigering -->
+            <nav aria-label="Huvudnavigering">
+                <a href="index.html" aria-label="Tillbaka till bankjämförelse">
+                    Bankjämförelse
+                </a>
+            </nav>
+        </div>
+        
+
+    </header>
+
+    <div class="container">
+        <main class="calculator-container" role="main">
+            <div class="calculator-header">
+                <h2>Beräkna dina bankkostnader</h2>
+                <p>Fyll i dina uppskattade månatliga transaktioner</p>
+            </div>
+
+            <form id="calculatorForm" aria-label="Kostnadskalkylator formulär">
+                <div class="input-group">
+                    <label for="customerType">Typ av kund</label>
+                    <select id="customerType" required aria-required="true">
+                        <option value="aktiebolag">Aktiebolag</option>
+                        <option value="privatpersoner">Enskild firma / Privatperson</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="domesticPayments">Antal inrikesbetalningar per månad</label>
+                    <input 
+                        type="number" 
+                        id="domesticPayments" 
+                        min="0" 
+                        value="50" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="domesticPayments-help">
+                    <div class="help-text" id="domesticPayments-help">
+                        Exempelvis betalningar till leverantörer, löneutbetalningar
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="internationalPayments">Antal utlandsbetalningar per månad</label>
+                    <input 
+                        type="number" 
+                        id="internationalPayments" 
+                        min="0" 
+                        value="0" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="internationalPayments-help">
+                    <div class="help-text" id="internationalPayments-help">
+                        Betalningar till utländska mottagare
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="swishPayments">Antal Swish-transaktioner per månad</label>
+                    <input 
+                        type="number" 
+                        id="swishPayments" 
+                        min="0" 
+                        value="0" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="swishPayments-help">
+                    <div class="help-text" id="swishPayments-help">
+                        Om du använder Swish för företag
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="businessCards">Antal företagskort</label>
+                    <input 
+                        type="number" 
+                        id="businessCards" 
+                        min="0" 
+                        value="1" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="businessCards-help">
+                    <div class="help-text" id="businessCards-help">
+                        Hur många företagskort behöver du?
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="foreignAccounts">Behöver du valutakonton?</label>
+                    <select id="foreignAccounts" required aria-required="true">
+                        <option value="no">Nej</option>
+                        <option value="yes">Ja</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="calculate-button" aria-label="Beräkna kostnader">
+                    Beräkna kostnader
+                </button>
+            </form>
+
+            <div id="results" class="results-container" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <script>
+        let banksData = {};
+
+        // Ladda bankdata
+        async function loadBankData() {
+            try {
+                const [handelsbanken, sebForetag, sebPrivat] = await Promise.all([
+                    fetch('handelsbanken_företag.json').then(res => res.json()),
+                    fetch('handelsbanken_privatpersoner.json').then(res => res.json()),
+                    fetch('seb_foretag.json').then(res => res.json()),
+                    fetch('seb_privatpersoner.json').then(res => res.json())
+                ]);
+
+                banksData = {
+                    handelsbanken: handelsbanken,
+                    seb_foretag: sebForetag,
+                    seb_privatpersoner: sebPrivat
+                };
+            } catch (error) {
+                console.error('Fel vid inläsning av bankdata:', error);
+            }
+        }
+
+        // Initiera
+        loadBankData();
+
+        // Sticky header scroll-effekt
+        const stickyHeader = document.querySelector('.sticky-header');
+        if (stickyHeader) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    stickyHeader.classList.add('scrolled');
+                } else {
+                    stickyHeader.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Hantera formuläret
+        document.getElementById('calculatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateCosts();
+        });
+
+        function calculateCosts() {
+            const customerType = document.getElementById('customerType').value;
+            const domesticPayments = parseInt(document.getElementById('domesticPayments').value);
+            const internationalPayments = parseInt(document.getElementById('internationalPayments').value);
+            const swishPayments = parseInt(document.getElementById('swishPayments').value);
+            const businessCards = parseInt(document.getElementById('businessCards').value);
+            const foreignAccounts = document.getElementById('foreignAccounts').value === 'yes';
+
+            const handelsbanken = banksData.handelsbanken;
+            const seb = customerType === 'aktiebolag' ? banksData.seb_foretag : banksData.seb_privatpersoner;
+
+            // Beräkna kostnader för Handelsbanken
+            const handelsBankCost = calculateBankCost(handelsbanken, {
+                domesticPayments,
+                internationalPayments,
+                swishPayments,
+                businessCards,
+                foreignAccounts
+            });
+
+            // Beräkna kostnader för SEB
+            const sebCost = calculateBankCost(seb, {
+                domesticPayments,
+                internationalPayments,
+                swishPayments,
+                businessCards,
+                foreignAccounts
+            });
+
+            // Visa resultat
+            displayResults(handelsBankCost, sebCost);
+        }
+
+        function calculateBankCost(bank, usage) {
+            let costs = {
+                package: 0,
+                account: 0,
+                payments: 0,
+                internationalPayments: 0,
+                swish: 0,
+                cards: 0,
+                foreignAccounts: 0,
+                total: 0
+            };
+
+            // Paketkostnad (årlig till månadsvis)
+            const packageData = Object.values(bank.packages)[0];
+            if (packageData) {
+                costs.package = packageData.monthly_equivalent || (packageData.annual_equivalent / 12) || 0;
+            }
+
+            // Kontokostnad
+            const accountData = bank.accounts?.basic_sek_account;
+            if (accountData) {
+                costs.account = accountData.monthly_equivalent || (accountData.annual_equivalent / 12) || 0;
+            }
+
+            // Betalningar
+            const domesticPayment = bank.payments?.domestic?.outgoing?.electronic_sek;
+            if (domesticPayment && domesticPayment.fee_structure) {
+                let paymentCount = usage.domesticPayments;
+                
+                // Handelsbanken har 5000 inkluderade transaktioner per år
+                if (packageData?.transaction_inclusions?.domestic_transfers) {
+                    const includedPerMonth = packageData.transaction_inclusions.domestic_transfers / 12;
+                    paymentCount = Math.max(0, usage.domesticPayments - includedPerMonth);
+                }
+                
+                costs.payments = paymentCount * (domesticPayment.fee_structure.amount || 0);
+            }
+
+            // Utlandsbetalningar
+            const internationalPayment = bank.payments?.international?.sepa_payment || 
+                                        bank.payments?.international?.standard_payment;
+            if (internationalPayment && internationalPayment.fee_structure) {
+                costs.internationalPayments = usage.internationalPayments * (internationalPayment.fee_structure.amount || 0);
+            }
+
+            // Swish
+            if (usage.swishPayments > 0) {
+                const swishService = bank.additional_services?.swish?.swish_business;
+                if (swishService) {
+                    costs.swish = (swishService.monthly_equivalent || (swishService.annual_equivalent / 12) || 0);
+                    
+                    // Lägg till transaktionsavgifter
+                    const swishTransaction = bank.additional_services?.swish?.incoming_payment;
+                    if (swishTransaction && swishTransaction.fee_structure) {
+                        costs.swish += usage.swishPayments * (swishTransaction.fee_structure.amount || 0);
+                    }
+                }
+            }
+
+            // Företagskort
+            if (usage.businessCards > 0) {
+                const cardData = Object.values(bank.business_cards || {})[0];
+                if (cardData) {
+                    costs.cards = usage.businessCards * (cardData.monthly_equivalent || (cardData.annual_equivalent / 12) || 0);
+                }
+            }
+
+            // Valutakonton
+            if (usage.foreignAccounts) {
+                const foreignAccount = bank.accounts?.foreign_currency;
+                if (foreignAccount) {
+                    costs.foreignAccounts = foreignAccount.monthly_equivalent || (foreignAccount.annual_equivalent / 12) || 0;
+                }
+            }
+
+            // Totalt
+            costs.total = costs.package + costs.account + costs.payments + costs.internationalPayments + 
+                         costs.swish + costs.cards + costs.foreignAccounts;
+
+            costs.bankName = bank.bank_info.name;
+            return costs;
+        }
+
+        function displayResults(handelsBankCost, sebCost) {
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.classList.add('show');
+
+            const isHandelsBankenCheaper = handelsBankCost.total < sebCost.total;
+            const savings = Math.abs(handelsBankCost.total - sebCost.total);
+            const savingsPerYear = savings * 12;
+
+            resultsContainer.innerHTML = `
+                <h3 style="text-align: center; color: var(--color-text-primary); margin-bottom: var(--spacing-lg); font-size: var(--font-size-h3);">
+                    Resultat - Månadskostnad
+                </h3>
+
+                ${generateBankResult(handelsBankCost, isHandelsBankenCheaper)}
+                ${generateBankResult(sebCost, !isHandelsBankenCheaper)}
+
+                <div class="savings" role="status" aria-live="polite">
+                    Besparing: ${savings.toFixed(2)} kr/månad (${savingsPerYear.toFixed(2)} kr/år) med ${isHandelsBankenCheaper ? 'Handelsbanken' : 'SEB'}
+                </div>
+            `;
+        }
+
+        function generateBankResult(costs, isWinner) {
+            return `
+                <div class="bank-result ${isWinner ? 'winner' : ''}" role="article">
+                    <h3>
+                        ${costs.bankName}
+                        ${isWinner ? '<span class="winner-badge" aria-label="Billigast alternativ">Billigast ✓</span>' : ''}
+                    </h3>
+                    <div class="total-cost">
+                        ${costs.total.toFixed(2)} kr/månad
+                    </div>
+                    <div class="cost-breakdown">
+                        <div class="cost-item">
+                            <span class="label">Paket</span>
+                            <span class="value">${costs.package.toFixed(2)} kr</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="label">Konto</span>
+                            <span class="value">${costs.account.toFixed(2)} kr</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="label">Inrikesbetalningar</span>
+                            <span class="value">${costs.payments.toFixed(2)} kr</span>
+                        </div>
+                        ${costs.internationalPayments > 0 ? `
+                            <div class="cost-item">
+                                <span class="label">Utlandsbetalningar</span>
+                                <span class="value">${costs.internationalPayments.toFixed(2)} kr</span>
+                            </div>
+                        ` : ''}
+                        ${costs.swish > 0 ? `
+                            <div class="cost-item">
+                                <span class="label">Swish-tjänster</span>
+                                <span class="value">${costs.swish.toFixed(2)} kr</span>
+                            </div>
+                        ` : ''}
+                        ${costs.cards > 0 ? `
+                            <div class="cost-item">
+                                <span class="label">Företagskort</span>
+                                <span class="value">${costs.cards.toFixed(2)} kr</span>
+                            </div>
+                        ` : ''}
+                        ${costs.foreignAccounts > 0 ? `
+                            <div class="cost-item">
+                                <span class="label">Valutakonto</span>
+                                <span class="value">${costs.foreignAccounts.toFixed(2)} kr</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+
